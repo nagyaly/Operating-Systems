@@ -110,8 +110,31 @@ Running -> Ready: when quantum expired and no enough memory
 
 ---
 
+## 8- OS Control Structure [slide 44-50]
 
+OS manage proccesses using 4 tables:
 
+1- Memory Table:
+- Keep allocation of Main memory (RAM) and Virtual Memory (Disk/Swap)
+- Protection Attributes for shared memory regions/parts
+- Information about virtual memory (usage, priority, active time, state)
 
+2- Device (I/O) Table:
+- Status of I/O Operation
+- Location of source and destication of I/O Transfer in main memory
 
+3- Files Table:
+- Existence of the file on the disk
+- Location on the disk
+- Current status (used / available)
+- Attributes (hidden, read-only, protected)
+
+4- Process Table:
+- Process id (pid)
+- Process state (running, ready, blocked, suspended...., exit)
+- Location in memory
+- you have 2 tables:
+    - Primary table (contain pointers to process image)
+    - Process image (contain data about the process)
+---
 
