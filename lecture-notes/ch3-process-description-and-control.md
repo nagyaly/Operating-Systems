@@ -164,7 +164,7 @@ OS manage proccesses using 4 tables:
 
 ---
 ## 10- Modes of Operation [slide 65-68]
-Stored as a bit in PSW \
+Stored as a bit in PSW
 - User Mode (1): Less Privilege
 - Kernel Mode (0): High Privileges
     - I/O Instructions  
