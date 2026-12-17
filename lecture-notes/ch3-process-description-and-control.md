@@ -110,7 +110,7 @@ Running -> Ready: when quantum expired and no enough memory
 
 ---
 
-## 8- OS Control Structure [slide 44-50]
+## 8- OS Control Structure [slide 44-53]
 
 OS manage proccesses using 4 tables:
 
@@ -135,6 +135,43 @@ OS manage proccesses using 4 tables:
 - Location in memory
 - you have 2 tables:
     - Primary table (contain pointers to process image)
-    - Process image (contain data about the process)
----
+    - Process image (contain data about the process: Code, Data, Stack, Attributes()
 
+---
+## 9- Process Control Block (PCB) [slide 54-64]
+1. Process Identification
+    - pid, ppid, owner user
+
+2. Processor State Information: \
+    store CPU infos (processor registers) needed for context-switching: \
+        - User-visible register \
+        - Control & Status Registers (example PC, PSW, EFLAGS) \
+        - Stack Pointers (Function Calls & Parameters)
+
+
+3. Process Control Information
+    - Process State (ready, running, blocked/waiting, suspended, exit/halt)
+    - Priority
+    - Schedule info:
+        - waiting time
+        - last running time
+    - Event id (that caused the block/waiting)
+    - Queues Pointers: (link to other processes (parent))
+    - Inter-process Communication (IPC)
+    - Process Privileges
+    - Memory Management (Virtual Memory Allocation)
+    - Resource Ownership (files)
+
+---
+## 10- Modes of Operation [slide 65-68]
+Stored as a bit in PSW \
+- User Mode (1): Less Privilege
+- Kernel Mode (0): High Privileges
+    - I/O Instructions  
+    - Memory Management
+    - changing Control Structure (PSW)
+    - Interrupt Managmenet
+
+Used protect to OS "Key Tables/ PCB" from interference with user programs
+
+---
